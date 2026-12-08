@@ -51,7 +51,7 @@ Full agent instructions: [`skills/vmware-avi/SKILL.md`](../../../skills/vmware-a
 
 ## Quick Start
 
-Requires Python `>=3.10` and `uv`.
+Requires Python `>=3.11.5` and `uv`.
 
 ```bash
 uv tool install vmware-avi==2.5.2

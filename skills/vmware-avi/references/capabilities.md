@@ -24,7 +24,7 @@ All 28 MCP tools exposed by `vmware-avi mcp` (v1.5.15+; legacy entry point: `vmw
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
-| Python | ≥ 3.11 | `requires-python` bumped from 3.10 to 3.11 in v1.5.19 (regression eval uses `tomllib`). |
+| Python | ≥ 3.11.5 | Required by the patched Soup Sieve dependency. |
 | avisdk | ≥ 22.1, < 31.0 | Auto-installed. Range chosen so VCF 9.x bundled AVI is covered without forcing a major SDK jump. |
 | kubernetes (Python) | ≥ 28.0 | Required only for AKO mode. |
 | kubectl | any recent | Required only for AKO operations. |

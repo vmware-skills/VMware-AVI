@@ -152,10 +152,10 @@ def mcp_cmd(
     import sys
 
     # Deliberate runtime guard: pip/uv may ignore requires-python (踩坑 #33).
-    if sys.version_info < (3, 10):  # noqa: UP036
+    if sys.version_info < (3, 11, 5):  # noqa: UP036
         msg = (
-            f"ERROR: vmware-avi MCP server requires Python >= 3.10 "
-            f"(got {sys.version_info.major}.{sys.version_info.minor}).\n"
+            f"ERROR: vmware-avi MCP server requires Python >= 3.11.5 "
+            f"(got {sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}).\n"
             f"Interpreter: {sys.executable}\n"
             "Fix: uv python install 3.12 && "
             "uv tool install --python 3.12 --force vmware-avi"

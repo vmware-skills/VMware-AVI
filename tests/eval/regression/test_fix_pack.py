@@ -529,6 +529,7 @@ class TestConnectionSessionKwargs:
         ctrl = ControllerConfig(name="lab", host="10.0.0.1", verify_ssl=False)
         with (
             patch("avi.sdk.avi_api.ApiSession") as mock_api_session,
+            patch("vmware_avi.connection._install_cleanup"),
             patch.dict("os.environ", {"LAB_PASSWORD": "pw"}),
         ):
             AviConnectionManager._create_session(ctrl)
@@ -541,6 +542,7 @@ class TestConnectionSessionKwargs:
         ctrl = ControllerConfig(name="lab", host="10.0.0.1")
         with (
             patch("avi.sdk.avi_api.ApiSession") as mock_api_session,
+            patch("vmware_avi.connection._install_cleanup"),
             patch.dict("os.environ", {"LAB_PASSWORD": "pw"}),
         ):
             AviConnectionManager._create_session(ctrl)
