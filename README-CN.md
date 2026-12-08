@@ -33,7 +33,7 @@ uv tool install vmware-avi==2.5.2
 vmware-avi --help
 ```
 
-需要 uv 与 Python >=3.10。远程查询前，在本地配置目标与凭据。[配置指南](https://github.com/vmware-skills/VMware-AVI/blob/main/skills/vmware-avi/references/setup-guide.md)。
+需要 uv 与 Python >=3.11.5。远程查询前，在本地配置目标与凭据。[配置指南](https://github.com/vmware-skills/VMware-AVI/blob/main/skills/vmware-avi/references/setup-guide.md)。
 
 完成本地配置后可一键安装：[Claude Desktop 扩展（.mcpb）](https://github.com/vmware-skills/VMware-AVI/releases/download/v2.5.2/vmware-avi-2.5.2.mcpb) · [在 VS Code 中安装](https://insiders.vscode.dev/redirect/mcp/install?name=vmware-avi&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22vmware-avi%3D%3D2.5.2%22%2C%22vmware-avi-mcp%22%5D%7D)。两者运行同一个固定的 2.5.2 版本。桌面扩展默认只提供只读工具，需要写操作时把“Tools to offer”改为 `all`。
 

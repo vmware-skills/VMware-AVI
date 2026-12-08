@@ -6,7 +6,7 @@ Complete installation, configuration, and AI platform integration guide for the 
 
 | Requirement | Version | Purpose |
 |-------------|---------|---------|
-| Python | >= 3.10 | Runtime |
+| Python | >= 3.11.5 | Runtime |
 | uv | >= 0.4 | Package manager and tool runner |
 | avisdk | >= 22.1 | AVI Controller API (auto-installed) |
 | kubernetes (Python) | >= 28.0 | K8s API client for AKO operations (auto-installed) |

@@ -51,7 +51,7 @@ AVI（NSX 高级负载均衡器）管理与 AKO Kubernetes 运维工具 — 10 �
 
 ## 快速开始
 
-需要 Python `>=3.10` 和 `uv`。
+需要 Python `>=3.11.5` 和 `uv`。
 
 ```bash
 uv tool install vmware-avi==2.5.2

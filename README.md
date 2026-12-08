@@ -33,7 +33,7 @@ uv tool install vmware-avi==2.5.2
 vmware-avi --help
 ```
 
-Requires uv and Python >=3.10. Configure targets and credentials locally before remote queries. [Setup guide](https://github.com/vmware-skills/VMware-AVI/blob/main/skills/vmware-avi/references/setup-guide.md).
+Requires uv and Python >=3.11.5. Configure targets and credentials locally before remote queries. [Setup guide](https://github.com/vmware-skills/VMware-AVI/blob/main/skills/vmware-avi/references/setup-guide.md).
 
 One-click installs, after local setup: [Claude Desktop extension (.mcpb)](https://github.com/vmware-skills/VMware-AVI/releases/download/v2.5.2/vmware-avi-2.5.2.mcpb) · [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=vmware-avi&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22vmware-avi%3D%3D2.5.2%22%2C%22vmware-avi-mcp%22%5D%7D). Both run the same pinned 2.5.2 server. The desktop extension starts with read-only tools; change *Tools to offer* to `all` for writes.
 

@@ -2,5 +2,5 @@
 name = "vmware-avi-mcpb"
 version = "2.5.2"
 description = "Claude Desktop extension shim that runs the published vmware-avi MCP server"
-requires-python = ">=3.10"
+requires-python = ">=3.11.5"
 dependencies = ["vmware-avi==2.5.2"]
