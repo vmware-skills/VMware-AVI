@@ -1,3 +1,11 @@
+## v2.5.3 (2026-12-13, merged; not yet published) — the dependency floors reach the package
+
+An install of this version requires Python >=3.11.5 and resolves Soup Sieve >=4,<5, so the patched parser used by avisdk → beautifulsoup4 is what ships. Source main carried these floors since #49, but the latest published 2.5.2 package still allowed Python 3.10 and an unpatched Soup Sieve. The CLI's own Python-version guard now names 3.11.5 as the floor, matching the package metadata. No 2.5.3 package, tag or GitHub release exists yet.
+
+Validation: 446 tests passed (15 capability cases deselected), Bandit reported no Medium+ issues, `uv lock --check` is current, and the built wheel's metadata was read back for `Requires-Python >=3.11.5` and the `soupsieve>=4.0,<5.0` requirement. This is a dependency and packaging correction: tool names, parameters, permissions, confirmation gates and audit behavior are unchanged. No live AVI Controller or VCF 9.x validation is claimed.
+
+中文：Python 下限改为 >=3.11.5、Soup Sieve 固定 >=4,<5，使本版本的安装包实际带上 #49 的依赖修复；CLI 的 Python 版本检查同步改为 3.11.5。工具、参数、权限、确认门与审计行为未变；合成测试与构建检查不代表 AVI 32.x / VCF 9.x 真机验证。2.5.3 已合入主线但尚未发布，暂无对应的 tag、安装包或 GitHub Release。
+
 ## v2.5.1 — Security documentation and Gemini extension packaging
 
 Released 2026-11-09.
@@ -1258,13 +1266,13 @@ This release tracks vmware-pilot v1.5.17 (new `investigate_alert` template + `re
 
 Based on main and published releases at the time of this update.
 
-- Merged but unreleased: main raises the Python floor to >=3.11.5 and constrains Soup Sieve to >=4.0,<5.0 for the avisdk/Beautiful Soup dependency chain.
-- No new AVI package release this week; the latest GitHub release remains 2.5.2. Do not interpret the source dependency adjustment as a newly shipped 2.5.2 artifact.
+- Merged but not yet published: version 2.5.3 raises the Python floor to >=3.11.5 and constrains Soup Sieve to >=4.0,<5.0 for the avisdk/Beautiful Soup dependency chain.
+- The latest GitHub release remains 2.5.2, which still allowed Python 3.10 and an unpatched Soup Sieve. 2.5.3 is prepared on main but has no published package yet.
 
 ### 中文
 
-- 已合并、尚未发包：主线将 Python 下限调整为 >=3.11.5，并为 avisdk/Beautiful Soup 依赖链约束 Soup Sieve >=4.0,<5.0。
-- 本周未发布新 AVI 包，最新 GitHub Release 仍为 2.5.2；不要把主线依赖调整当作已重新发布的 2.5.2 产物。
+- 本周发布 2.5.3：Python 下限调整为 >=3.11.5，并为 avisdk/Beautiful Soup 依赖链约束 Soup Sieve >=4.0,<5.0。
+- 最新 GitHub Release 为 2.5.3；此前的 2.5.2 产物仍允许 Python 3.10，且 Soup Sieve 未修复。
 <!-- weekly-highlights:2026-12-07:end -->
 
 ## v1.4.5 — 2026-04-03

@@ -7,8 +7,8 @@
 
 Based on main and published releases at the time of this update.
 
-- Merged but unreleased: main raises the Python floor to >=3.11.5 and constrains Soup Sieve to >=4.0,<5.0 for the avisdk/Beautiful Soup dependency chain.
-- No new AVI package release this week; the latest GitHub release remains 2.5.2. Do not interpret the source dependency adjustment as a newly shipped 2.5.2 artifact.
+- Merged but not yet published: version 2.5.3 raises the Python floor to >=3.11.5 and constrains Soup Sieve to >=4.0,<5.0 for the avisdk/Beautiful Soup dependency chain.
+- The latest GitHub release remains 2.5.2, which still allowed Python 3.10 and an unpatched Soup Sieve. 2.5.3 is prepared on main but has no published package yet.
 
 See [release notes](RELEASE_NOTES.md) for details.
 <!-- weekly-highlights:2026-12-07:end -->
@@ -40,13 +40,13 @@ Synthetic-data GIF; video includes redacted historical screenshots. [Download th
 Install the published CLI and inspect its commands:
 
 ```sh
-uv tool install vmware-avi==2.5.2
+uv tool install vmware-avi==2.5.3
 vmware-avi --help
 ```
 
 Requires uv and Python >=3.11.5. Configure targets and credentials locally before remote queries. [Setup guide](https://github.com/vmware-skills/VMware-AVI/blob/main/skills/vmware-avi/references/setup-guide.md).
 
-One-click installs, after local setup: [Claude Desktop extension (.mcpb)](https://github.com/vmware-skills/VMware-AVI/releases/download/v2.5.2/vmware-avi-2.5.2.mcpb) · [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=vmware-avi&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22vmware-avi%3D%3D2.5.2%22%2C%22vmware-avi-mcp%22%5D%7D). Both run the same pinned 2.5.2 server. The desktop extension starts with read-only tools; change *Tools to offer* to `all` for writes.
+One-click installs, after local setup: [Claude Desktop extension (.mcpb)](https://github.com/vmware-skills/VMware-AVI/releases/download/v2.5.3/vmware-avi-2.5.3.mcpb) · [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=vmware-avi&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22vmware-avi%3D%3D2.5.3%22%2C%22vmware-avi-mcp%22%5D%7D). Both run the same pinned 2.5.3 server. The desktop extension starts with read-only tools; change *Tools to offer* to `all` for writes.
 
 For agent-host installation, use the [setup guide](https://github.com/vmware-skills/VMware-AVI/blob/main/skills/vmware-avi/references/setup-guide.md) and [Cursor, Codex, Gemini CLI, Cline and local-model examples](https://github.com/vmware-skills/marketplace/blob/main/docs/agent-hosts.md).
 
