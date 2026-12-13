@@ -2,6 +2,17 @@
 
 # VMware-AVI
 
+<!-- weekly-highlights:2026-12-07:start -->
+## 本周更新 — 2026 年 12 月 7–13 日
+
+以下区分截至本次更新时的主线改动与已发布内容。
+
+- 已合并、尚未发包：主线将 Python 下限调整为 >=3.11.5，并为 avisdk/Beautiful Soup 依赖链约束 Soup Sieve >=4.0,<5.0。
+- 本周未发布新 AVI 包，最新 GitHub Release 仍为 2.5.2；不要把主线依赖调整当作已重新发布的 2.5.2 产物。
+
+详见[发布说明](RELEASE_NOTES.md)。
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 调查和管理 AVI / NSX Advanced Load Balancer 服务。

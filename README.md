@@ -2,6 +2,17 @@
 
 # VMware-AVI
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Merged but unreleased: main raises the Python floor to >=3.11.5 and constrains Soup Sieve to >=4.0,<5.0 for the avisdk/Beautiful Soup dependency chain.
+- No new AVI package release this week; the latest GitHub release remains 2.5.2. Do not interpret the source dependency adjustment as a newly shipped 2.5.2 artifact.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 Investigate and manage AVI / NSX Advanced Load Balancer services.
