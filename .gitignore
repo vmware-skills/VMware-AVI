@@ -20,3 +20,5 @@ htmlcov/
 vmware-avi-workspace/
 .claude/settings.local.json
 .claude/
+
+/local-tests.xml
