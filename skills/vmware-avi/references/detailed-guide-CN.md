@@ -617,6 +617,10 @@ vmware-avi mcp --expose read --allow-write disable_lb_pool_member
 2. 检查 `~/.vmware-avi/config.yaml` 中的控制器地址和端口是否正确
 3. 自签名证书场景：在 config.yaml 中设置 `verify_ssl: false`（仅限实验环境）
 
+#### MCP 指令显示配置路径
+
+Server 指令会说明实际读取的配置文件：所有平台（包括 Windows）都把用户主目录显示为 `~` 并使用 `/` 分隔，同时隐藏账号名。设置 `VMWARE_AVI_CONFIG` 时显示该变量指定的文件；若工具无法加载配置，请检查所示路径或运行 `vmware-avi doctor`。
+
 #### AKO Pod 处于 CrashLoopBackOff
 
 1. 查看日志：`vmware-avi ako logs --tail 50`

@@ -620,6 +620,10 @@ Details: `skills/vmware-avi/references/setup-guide.md` ("Serving MCP over HTTPS"
 2. Check if the controller address and port are correct in `~/.vmware-avi/config.yaml`
 3. For self-signed certs: set `verify_ssl: false` in config.yaml (lab environments only)
 
+#### MCP instructions show a config path
+
+The server instructions name the config file actually read, showing the home directory as `~` with `/` separators on every platform (including Windows) and without the account name. With `VMWARE_AVI_CONFIG` set they name that file instead; check the shown path or run `vmware-avi doctor` if tools cannot load it.
+
 #### AKO Pod in CrashLoopBackOff
 
 1. Check logs: `vmware-avi ako logs --tail 50`
