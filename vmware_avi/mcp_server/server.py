@@ -65,6 +65,7 @@ def _config_path_or_default() -> str:
     and naming the one this server did not read sends the operator to edit the
     wrong file. The home directory is collapsed because the absolute form carries
     the account name, and this string goes straight into a model's context.
+    The collapsed form always uses ``/`` separators, including on Windows.
     Never raises — a path is not worth failing startup over.
     """
     try:
@@ -72,9 +73,10 @@ def _config_path_or_default() -> str:
     except Exception:  # noqa: BLE001
         path = Path(CONFIG_FILE)
     try:
-        return f"~/{Path(path).relative_to(Path.home())}"
+        relative = Path(path).relative_to(Path.home())
     except ValueError:  # outside the home directory: nothing to collapse
         return str(path)
+    return f"~/{relative.as_posix()}"
 
 
 def _controller_listing() -> str:

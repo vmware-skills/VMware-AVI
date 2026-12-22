@@ -21,12 +21,20 @@ Three properties, because each has failed somewhere in this family:
 
 from __future__ import annotations
 
+from pathlib import PureWindowsPath
+
 import pytest
 
 from vmware_avi.mcp_server import server as srv
 
 LISTING_MARKER = "Configured targets:"
 RULE_MARKER = "Choosing a target:"
+
+
+class _WindowsPath(PureWindowsPath):
+    @classmethod
+    def home(cls) -> _WindowsPath:
+        return cls(r"C:\Users\someone")
 
 
 class _Controller:
@@ -162,3 +170,60 @@ def test_the_config_path_is_shown_without_the_account_name(monkeypatch, tmp_path
 
     assert shown == "~/.vmware-avi/config.yaml"
     assert "someone" not in shown
+
+
+@pytest.mark.unit
+def test_the_config_path_is_shown_with_forward_slashes_on_windows(monkeypatch):
+    """``~/`` must not be followed by Windows backslashes in the model context.
+
+    The Windows field run on 2026-12-22 saw ``~/.vmware-avi\\config.yaml``:
+    the fixed ``~/`` prefix came from the f-string while ``str(Path(...))``
+    used backslashes for the rest.
+    """
+    fake_home = _WindowsPath.home()
+    monkeypatch.setattr(srv, "Path", _WindowsPath)
+    monkeypatch.setattr(
+        srv,
+        "resolve_config_path",
+        lambda: fake_home / ".vmware-avi" / "config.yaml",
+    )
+
+    shown = srv._config_path_or_default()
+
+    assert shown == "~/.vmware-avi/config.yaml"
+    assert "\\" not in shown
+    assert "someone" not in shown
+
+
+@pytest.mark.unit
+def test_a_config_path_outside_home_is_shown_unchanged(monkeypatch, tmp_path):
+    fake_home = tmp_path / "Users" / "someone"
+    outside = tmp_path / "shared" / "vmware-avi" / "config.yaml"
+    monkeypatch.setattr(srv.Path, "home", staticmethod(lambda: fake_home))
+    monkeypatch.setattr(srv, "resolve_config_path", lambda: outside)
+
+    assert srv._config_path_or_default() == str(outside)
+
+
+@pytest.mark.unit
+def test_a_windows_config_path_outside_home_is_shown_unchanged(monkeypatch):
+    outside = _WindowsPath(r"D:\shared\vmware-avi\config.yaml")
+    monkeypatch.setattr(srv, "Path", _WindowsPath)
+    monkeypatch.setattr(srv, "resolve_config_path", lambda: outside)
+
+    assert srv._config_path_or_default() == str(outside)
+
+
+@pytest.mark.unit
+def test_the_shown_path_follows_the_env_override(monkeypatch, tmp_path):
+    """Collapsing home must still name the file ``VMWARE_AVI_CONFIG`` selects."""
+    fake_home = tmp_path / "Users" / "someone"
+    (fake_home / ".vmware-avi").mkdir(parents=True)
+    override = fake_home / ".vmware-avi" / "override.yaml"
+    monkeypatch.setenv("HOME", str(fake_home))
+    monkeypatch.setenv("USERPROFILE", str(fake_home))
+    monkeypatch.setenv("VMWARE_AVI_CONFIG", "~/.vmware-avi/override.yaml")
+    monkeypatch.setattr(srv.Path, "home", staticmethod(lambda: fake_home))
+
+    assert srv.resolve_config_path() == override
+    assert srv._config_path_or_default() == "~/.vmware-avi/override.yaml"
